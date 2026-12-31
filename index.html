@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo eHadir</title>
+<meta name="claude:search" content="Demo interaktif eHadir dalam Bahasa Melayu. Guru boleh mencuba borang ibu bapa, rekod murid lewat di pagar, senarai guru kelas, simulasi isi iDME, rumusan dan contoh surat amaran. Semua nama murid rekaan.">
+<meta name="description" content="Cuba eHadir: ibu bapa maklum tidak hadir, guru pagar rekod murid lewat, guru kelas terus nampak senarai dan rumusan. Data contoh sahaja.">
+<meta property="og:title" content="Cuba demo eHadir">
+<meta property="og:description" content="Isi ketidakhadiran, rekod murid lewat dan lihat rumusan. Data contoh sahaja.">
+<meta name="theme-color" content="#0b2a6f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a6f'/%3E%3Cpath d='M17 33l10 10 20-22' fill='none' stroke='%23f9b81e' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--biru:#0b2a6f;--biru2:#e4ebf9;--emas:#f9b81e;--merah:#c8102e;--hijau:#0d7a4a;--ink:#14213d;--pudar:#53607c;--garis:#cfd8ea;--bg:#f2f5fb}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;padding-bottom:84px;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.1;font-weight:800}h2{font-size:22px;line-height:1.2;font-weight:700;color:var(--biru)}h3{font-size:16px;color:var(--biru)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+.w{max-width:760px;margin:auto;padding:0 16px}
+.jalur{background:var(--emas);color:#2b1d00;font-size:14px}.jalur .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.jalur button{border:0;background:none;font-weight:700;text-decoration:underline;min-height:44px;white-space:nowrap}
+.kepala{background:var(--biru);color:#fff}.kepala .w{display:flex;align-items:center;gap:12px;padding-block:12px}.kepala svg{width:40px;flex:none}.kepala b{display:block;line-height:1.2}.kepala span{font-size:14px;color:#c6d4f5}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--garis);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 4px}
+nav button{border:0;background:none;padding:8px 2px;min-height:60px;font-size:13px;font-weight:500;color:var(--pudar);display:grid;justify-items:center;gap:2px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--biru);font-weight:700;box-shadow:inset 0 3px var(--emas)}
+section.pg{padding-block:20px 8px;display:grid;gap:16px}
+.kad{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--garis)}
+.kecil{font-size:14px;color:var(--pudar)}
+label{display:block;font-size:14px;font-weight:600;color:var(--biru);margin:12px 0 4px}
+select,input{width:100%;min-height:48px;border:1px solid #a9b7d4;border-radius:10px;background:#fff;padding:8px 12px;font-size:16px}
+select:disabled{background:#eef1f7;color:#6c7891}.salah{border:2px solid var(--merah)}
+.dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.b{border:2px solid var(--biru);background:#fff;color:var(--biru);border-radius:12px;min-height:48px;padding:8px 14px;font-weight:600;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b.p{background:var(--biru);color:#fff}.b.h{background:var(--hijau);border-color:var(--hijau);color:#fff}.b.l{width:100%}
+.b.k{border-color:var(--garis);color:var(--pudar)}.b.k svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.4}
+.cadang{border:1px solid var(--garis);border-radius:10px;overflow:hidden;margin-top:4px}
+.cadang button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--garis);background:#fff;padding:10px 12px;min-height:48px}.cadang button:last-child{border:0}.cadang p{padding:12px}
+.cadang small,.brs small{display:block;color:var(--pudar);font-size:14px}
+.brs{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--garis);padding:10px 0}.brs:first-child{border:0}
+.x{border:0;background:none;color:var(--merah);font-weight:600;min-height:44px;padding:0 8px}
+.tag{display:inline-block;border-radius:99px;font-size:13px;font-weight:600;padding:2px 10px;margin:4px 4px 0 0;background:var(--biru2);color:var(--biru)}
+.tag.m{background:#fbe3e6;color:#8d0a1f}.tag.e{background:#fdebc0;color:#5a3f00}.tag.g{background:#dcf3e6;color:#0a5a37}
+.suis{display:grid;grid-template-columns:1fr 1fr;background:var(--biru2);border-radius:12px;padding:4px}.suis button{border:0;background:none;border-radius:9px;min-height:44px;font-weight:600;color:var(--biru)}.suis [aria-pressed=true]{background:var(--biru);color:#fff}
+#roti{position:fixed;left:16px;right:16px;bottom:92px;max-width:560px;margin:auto;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+#roti button,.brs .x,.brs .tag{flex:none}#roti button{border:0;background:none;color:var(--emas);font-weight:700;min-height:44px;white-space:nowrap}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:88vh;color:var(--ink)}dialog::backdrop{background:#0b1a40a6}
+.dk{padding:20px;display:grid;gap:14px}
+@media(min-width:800px){body{padding-bottom:32px}nav{position:sticky;top:0;inset:0 auto auto 0;border:0;border-bottom:1px solid var(--garis)}#roti{bottom:24px}h1{font-size:40px}nav button{min-height:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="jalur"><div class="w"><span><b>Demo.</b> Data rekaan sahaja.</span><button id="semula">Mula semula</button></div></div>
+<header class="kepala"><div class="w"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l25 9v19c0 15-11 25-25 30C18 56 7 46 7 31V12z" fill="#f9b81e"/><path d="M20 32l9 9 16-19" fill="none" stroke="#0b2a6f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>eHadir SK Contoh</b><span id="tkh"></span></div></div></header>
+<nav aria-label="Bahagian demo"><div class="w" id="nav"></div></nav>
+
+<style>
+.wira{background:var(--biru);color:#fff}.wira .w{padding-block:12px 28px;display:grid;gap:14px}.wira p{color:#dbe5fb;max-width:52ch}
+.langkah{display:grid;gap:10px}.langkah button{display:grid;grid-template-columns:52px 1fr 20px;gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px;min-height:76px}
+.langkah i{width:52px;height:52px;border-radius:12px;background:var(--biru2);display:grid;place-items:center;color:var(--biru)}.langkah svg{width:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.langkah b{display:block;color:var(--biru)}
+.penuh{list-style:none;margin:8px 0 0;padding:0}.penuh li{border-top:1px solid var(--garis);padding:10px 0}.penuh li:first-child{border:0}.penuh b{display:block}
+</style>
+<div class="wira pgw" data-p="mula"><div class="w"><h1>Cuba eHadir sendiri</h1><p>Hantar satu makluman sebagai ibu bapa, kemudian tengok ia keluar terus pada senarai guru kelas dan rumusan.</p></div></div>
+<main class="w">
+<section class="pg" data-p="mula">
+  <div class="langkah" id="langkah"></div>
+  <div class="kad"><h2>Ada dalam versi penuh</h2><ul class="penuh" id="penuh"></ul><a class="b h l" id="hub1" hidden target="_blank" rel="noopener">Tanya melalui WhatsApp</a></div>
+  <p class="kecil">Demo ini tidak menghantar apa-apa ke mana-mana sistem. Rekod yang anda isi kekal dalam telefon anda dan hilang apabila tab ditutup. eHadir bukan sistem rasmi Kementerian Pendidikan Malaysia.</p>
+</section>
+
+<section class="pg" data-p="ibubapa" hidden>
+  <div><h2>Makluman tidak hadir</h2><p class="kecil">Ini borang yang ibu bapa nampak. Tak perlu log masuk.</p></div>
+  <form class="kad" id="fIbu" novalidate>
+    <label for="iq" style="margin-top:0">Cari nama anak (taip 3 huruf)</label><input id="iq" autocomplete="off" placeholder="cth: AIM"><div class="cadang" id="isg" hidden></div>
+    <div><div><label for="ik">Kelas</label><select id="ik"></select></div><div><label for="in">Nama murid</label><select id="in"></select></div></div>
+    <label for="i1">Alasan utama</label><select id="i1"></select>
+    <label for="i2">Keterangan</label><select id="i2"></select>
+    <button class="b p l" style="margin-top:16px">Hantar makluman</button>
+    <p class="kecil" id="ihad" style="margin-top:8px"></p>
+  </form>
+  <div class="kad"><h3>Sudah dimaklumkan hari ini</h3><div id="ilist"></div></div>
+</section>
+
+<section class="pg" data-p="pagar" hidden>
+  <div><h2>Murid lewat</h2><p class="kecil">Untuk guru bertugas di pagar. Dikira lewat selepas 7:30 pagi.</p></div>
+  <div class="kad" id="pCari"><label for="pq" style="margin-top:0">Cari nama murid (taip 3 huruf)</label><input id="pq" autocomplete="off" placeholder="cth: DAN"><div class="cadang" id="psg" hidden></div>
+    <div><div><label for="pk">Atau ikut kelas</label><select id="pk"></select></div><div><label for="pn">Nama murid</label><select id="pn"></select></div></div></div>
+  <div class="kad" id="pPilih" hidden>
+    <div class="brs" style="padding-top:0"><div><b id="pNama"></b><small id="pKelas"></small></div><button class="x" id="pBatal">Batal</button></div>
+    <div id="pAda"></div>
+    <div id="pBorang"><label for="pj">Masa tiba</label><input type="time" id="pj">
+    <h3 style="margin-top:16px">Tekan alasan untuk terus rekod</h3><div class="dua" id="pTidak" style="margin-top:8px"></div>
+    <p class="kecil" style="margin:16px 0 8px">Sebab munasabah. Direkod, tetapi tidak dikira untuk surat amaran.</p><div class="dua" id="pMn"></div></div>
+  </div>
+  <div class="kad"><h3>Lewat hari ini</h3><div id="plist"></div><p class="kecil" id="phad" style="margin-top:8px"></p></div>
+</section>
+
+<section class="pg" data-p="kelas" hidden>
+  <div><h2>Senarai guru kelas</h2><p class="kecil">Makluman ibu bapa dan rekod pagar masuk ke sini terus.</p></div>
+  <div class="kad dua"><div><label for="kk" style="margin-top:0">Kelas</label><select id="kk"></select></div><div><label for="kh" style="margin-top:0">Hari</label><select id="kh"></select></div></div>
+  <div class="kad"><h3 id="kTajuk"></h3><div id="klist"></div></div>
+  <div class="kad" id="kLewatK"><h3>Murid lewat</h3><p class="kecil">Dikira hadir, jadi tidak dihantar ke iDME.</p><div id="klewat"></div></div>
+  <div class="dua"><button class="b p" id="bIdme" style="grid-column:1/-1">Cuba isi iDME automatik</button><button class="b h" id="bWa" style="grid-column:1/-1">Lihat mesej WhatsApp</button><button class="b k" data-kunci="excel">Excel</button><button class="b k" data-kunci="pdf">PDF</button></div>
+</section>
+
+<style>
+.nom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nom div{border-radius:14px;padding:12px 14px;background:#fff;border:1px solid var(--garis);font-size:14px;line-height:1.3}.nom b{display:block;font-size:34px;line-height:1.1;color:var(--biru)}.nom .u{background:var(--biru);color:#fff;border-color:var(--biru)}.nom .u b{color:var(--emas)}
+@media(min-width:600px){.nom{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mr{border-top:1px solid var(--garis)}.mr:first-child{border:0}.mr>button{width:100%;border:0;background:none;text-align:left;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.mr small{color:var(--pudar);font-size:14px}.mr .n{text-align:center;font-size:13px;color:var(--pudar)}.mr .n b{display:block;font-size:24px;line-height:1.1;color:var(--ink)}
+.bt{background:var(--bg);border-radius:10px;padding:12px;margin-bottom:12px;font-size:14px;display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:2px 8px;margin-top:10px;font-size:14px}.bar b{text-align:right}.bar i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--biru)}
+</style>
+<section class="pg" data-p="rumusan" hidden>
+  <div><h2>Rumusan</h2><p class="kecil">Sistem mengira sendiri siapa yang kerap tidak hadir atau lewat.</p></div>
+  <div class="suis" role="group" aria-label="Jenis rumusan"><button data-j="hadir" aria-pressed="true">Tidak hadir</button><button data-j="lewat" aria-pressed="false">Lewat</button></div>
+  <div class="nom" id="rnom"></div>
+  <div class="kad"><label for="rk" style="margin-top:0">Kelas</label><select id="rk"></select><div id="rlist" style="margin-top:8px"></div></div>
+  <div class="kad" id="rsebab"></div>
+  <p class="kecil" id="rnota"></p>
+</section>
+</main>
+
+<style>
+.surat{position:relative;border:1px solid var(--garis);padding:18px 16px;font-size:14px;line-height:1.55;display:grid;gap:10px;overflow:hidden}.surat::after{content:"CONTOH";position:absolute;inset:0;display:grid;place-items:center;font-size:62px;font-weight:800;color:#c8102e1f;transform:rotate(-28deg);pointer-events:none}.surat .ks{border-bottom:3px double var(--ink);padding-bottom:8px;font-weight:700}.surat table{border-collapse:collapse;width:100%;font-size:13px}.surat td,.surat th{border:1px solid var(--garis);padding:4px 6px;text-align:left}
+.wasap{background:#e3f6d8;border-radius:12px 12px 12px 2px;padding:14px;white-space:pre-wrap;font-size:15px;overflow-wrap:anywhere}
+.id{width:100%;border-collapse:collapse;font-size:14px}.id th{text-align:left;background:var(--biru2);color:var(--biru)}.id td,.id th{padding:8px;border-bottom:1px solid var(--garis)}.id td:nth-child(2){width:46%}.id tr.isi{background:#fdebc0}.id tr.isi td:nth-child(2){font-weight:600}.id tr{transition:background .3s}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dk" id="dk"></div></dialog>
+<div id="roti" role="status" hidden></div>
+
+<script>
+{
+/* ===== TETAPAN: isi nombor WhatsApp (cth 60123456789) untuk hidupkan butang hubungi ===== */
+const WHATSAPP = "";
+const HAD = 5; // had rekod baharu bagi setiap bahagian dalam demo
+
+const $ = i => document.getElementById(i), qa = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HARI = ["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"], BLN = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+const p2 = n => String(n).padStart(2, "0"), ymd = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()), D = s => new Date(s + "T00:00:00");
+const fmt = s => { const d = D(s); return d.getDate() + " " + BLN[d.getMonth()] + " " + d.getFullYear(); }, hari = s => HARI[D(s).getDay()];
+const jam12 = j => { const [h, m] = j.split(":"); return (h % 12 || 12) + ":" + m + (h < 12 ? " pagi" : h < 14 ? " tengah hari" : " petang"); };
+
+/* 60 hari sekolah terakhir (Isnin hingga Jumaat); HS[0] = hari sekolah terkini */
+const HS = []; for (let d = new Date(); HS.length < 60; d.setDate(d.getDate() - 1)) if (d.getDay() % 6) HS.push(ymd(d));
+const KINI = HS[0];
+
+const KELAS = {
+  "1 BESTARI": ["AIMAN HAKIM BIN ROSLI","BALQIS SOFEA BINTI HAMDAN","CHONG WEI JIAN","DANIAL IRFAN BIN AZHAR","HANA MAISARAH BINTI FAUZI","KAVITHA A/P SELVAM","MUHAMMAD RAYYAN BIN SALIM","NUR ALEESYA BINTI KAMAL"],
+  "3 BESTARI": ["ADAM MIKAIL BIN ZULKIFLI","AINA BATRISYIA BINTI JAMAL","DANISH AQIL BIN NORDIN","HARITH IMRAN BIN YUSOF","LIM XIN YI","PUTERI QALESYA BINTI ARIF","SURESH A/L MANIAM","WAN IZZATI BINTI WAN HARUN"],
+  "6 AMANAH": ["AHMAD FIRDAUS BIN MAHMUD","ALICIA ANAK JUGAH","DHIA ZULAIKHA BINTI RAMLI","FARIS IZZUDIN BIN BAKAR","IRDINA SAFIYA BINTI OSMAN","NG JIA HAO","SHARVIN A/L KUMAR","UMAR HAZIQ BIN LATIF"]
+};
+const KS = Object.keys(KELAS), ST = KS.flatMap(k => KELAS[k].map(n => ({ n, k })));
+const SEBAB = {
+  "Masalah kesihatan": ["Demam","Surat cuti sakit hospital/klinik","Temujanji hospital/klinik","Influenza","Kecederaan/patah tulang"],
+  "Masalah keluarga": ["Balik kampung","Masalah pengangkutan","Menziarahi keluarga sakit","Kematian ahli keluarga terdekat"],
+  "Bencana alam": ["Banjir","Hujan lebat/ribut taufan"],
+  "Aktiviti luar sekolah": ["Wakil sekolah"],
+  "Kebenaran Pengetua/Guru Besar": ["Haji/umrah/kegiatan agama","Pertandingan/aktiviti selain KPM"],
+  "Ponteng": ["Bangun lewat","Malas ke sekolah"]
+};
+const L_TIDAK = ["Bangun lewat","Lambat bersiap","Jalan sesak","Menunggu adik-beradik"], L_MN = ["Hujan lebat/banjir","Kenderaan rosak/tayar pancit","Bas/van sekolah lewat","Temujanji klinik/hospital"];
+
+function benih() {
+  const H = [], L = [], h = (k, i, o, a1, a2) => o.forEach(x => H.push({ d: HS[x], n: KELAS[KS[k]][i], k: KS[k], a1, a2 }));
+  const l = (k, i, a) => a.forEach(([x, j, al, mn]) => L.push({ d: HS[x], n: KELAS[KS[k]][i], k: KS[k], j, al, mn: !!mn }));
+  h(0,1,[0,1,2],"Masalah kesihatan","Influenza"); h(1,6,[8,9,10,11,12,13,14,15,16,17,18],"Masalah keluarga","Masalah pengangkutan");
+  h(2,3,[0,3],"Masalah kesihatan","Demam"); h(2,3,[6,9,14,19,23],"Ponteng","Bangun lewat"); h(2,3,[28,33,38],"Ponteng","Malas ke sekolah");
+  h(1,1,[0],"Masalah kesihatan","Temujanji hospital/klinik"); h(1,4,[1,2],"Masalah keluarga","Balik kampung"); h(0,2,[5],"Masalah kesihatan","Demam");
+  h(0,6,[4,21],"Masalah kesihatan","Demam"); h(2,1,[7],"Aktiviti luar sekolah","Wakil sekolah"); h(1,7,[2,26],"Masalah kesihatan","Surat cuti sakit hospital/klinik");
+  l(1,2,[[0,"07:41","Bangun lewat"],[2,"07:45","Lambat bersiap"],[5,"07:39","Bangun lewat"],[9,"07:52","Jalan sesak"],[13,"07:44","Bangun lewat"],[17,"07:40","Lambat bersiap"],[22,"07:55","Bangun lewat"]]);
+  l(2,7,[[1,"07:38","Jalan sesak"],[6,"07:48","Menunggu adik-beradik"],[12,"07:42","Jalan sesak"],[20,"08:05","Kenderaan rosak/tayar pancit",1]]);
+  l(0,5,[[0,"07:50","Bas/van sekolah lewat",1],[8,"07:36","Jalan sesak"]]); l(1,0,[[3,"07:47","Hujan lebat/banjir",1]]);
+  return { H, L };
+}
+const KUNCI = "ehadirDemo1";
+let S = { d: KINI, H: [], L: [] }; // rekod baharu pelawat, dan rekod asal yang dipadam
+const kosong = () => ({ d: KINI, H: [], L: [], buang: [] });
+S = kosong(); try { const x = JSON.parse(sessionStorage.getItem(KUNCI)); if (x && x.d === KINI && x.buang) S = x; } catch (e) {}
+const simpan = () => { try { sessionStorage.setItem(KUNCI, JSON.stringify(S)); } catch (e) {} };
+const B = benih(), id = r => r.d + "|" + r.n + "|" + (r.j ? "L" : "H");
+const semH = () => B.H.concat(S.H).filter(r => !S.buang.includes(id(r))), semL = () => B.L.filter(r => !S.buang.includes(id(r))).concat(S.L);
+
+/* ---------- alat ---------- */
+const opsi = (a, ph) => (ph ? '<option value="">' + ph + "</option>" : "") + a.map(x => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("");
+const kosongT = t => '<p class="kecil" style="padding:8px 0">' + t + "</p>";
+let tm; function roti(t, aksi, fn) { clearTimeout(tm); $("roti").innerHTML = "<span>" + esc(t) + "</span>" + (aksi ? "<button>" + esc(aksi) + "</button>" : ""); $("roti").hidden = false; if (aksi) $("roti").querySelector("button").onclick = () => { $("roti").hidden = true; fn(); }; tm = setTimeout(() => $("roti").hidden = true, 7000); }
+const hub = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+let jamIdme; function dialog(h) { clearInterval(jamIdme); $("dk").innerHTML = h + '<button class="b l" data-tutup>Tutup</button>'; $("dk").querySelector("[data-tutup]").onclick = () => $("dlg").close(); if (!$("dlg").open) $("dlg").showModal(); $("dlg").scrollTop = 0; }
+$("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); }; $("dlg").onclose = () => clearInterval(jamIdme);
+const PENUH = {
+  excel: ["Muat turun Excel", "Senarai tidak hadir atau lewat ikut kelas dan julat tarikh, dalam satu fail Excel."],
+  pdf: ["Muat turun PDF", "Laporan siap cetak ikut kelas dan julat tarikh."],
+  surat: ["Muat turun surat amaran", "Surat siap dengan kepala surat sekolah, jadual tarikh, ruang tandatangan dan keratan akuan ibu bapa."],
+  had: ["Had demo dicapai", "Demo ini terhad kepada " + HAD + " rekod baharu. Tekan Mula semula di atas untuk cuba lagi."]
+};
+function kunci(j) { const [t, x] = PENUH[j]; dialog('<h2 id="dt">' + t + "</h2><p>" + x + "</p>" + (j === "had" ? "" : '<p class="kecil">Dibuka dalam versi penuh.</p>') + (WHATSAPP ? '<a class="b h l" target="_blank" rel="noopener" href="' + hub("Salam, saya berminat dengan eHadir.") + '">Tanya melalui WhatsApp</a>' : "")); }
+qa("[data-kunci]").forEach(b => { b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-label="versi penuh"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>'); b.onclick = () => kunci(b.dataset.kunci); });
+
+/* cari nama 3 huruf */
+function cari(inp, sg, fn) { $(inp).oninput = () => { const t = $(inp).value.trim().toUpperCase(), g = $(sg); g.hidden = t.length < 3; if (g.hidden) return; const a = ST.filter(x => x.n.includes(t)).sort((x, y) => y.n.startsWith(t) - x.n.startsWith(t)).slice(0, 6); g.innerHTML = a.length ? "" : '<p class="kecil">Tiada padanan. Cuba AIM, NUR atau DAN.</p>'; a.forEach(x => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = "<b>" + esc(x.n) + "</b><small>Tahun " + esc(x.k) + "</small>"; b.onclick = () => { g.hidden = true; $(inp).value = ""; fn(x); }; g.append(b); }); }; }
+
+/* ---------- navigasi ---------- */
+const IK = { mula: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', ibubapa: '<path d="M7 3h10v18H7zM11 18h2M10 8l1.500 1.500L14.500 6.500"/>', pagar: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', kelas: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', rumusan: '<path d="M5 20v-7M12 20V5M19 20v-11"/>' };
+const TAB = { mula: "Mula", ibubapa: "Ibu bapa", pagar: "Pagar", kelas: "Kelas", rumusan: "Rumusan" };
+const sv = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + IK[k] + "</svg>";
+$("nav").innerHTML = Object.keys(TAB).map(k => '<button data-t="' + k + '">' + sv(k) + TAB[k] + "</button>").join("");
+$("langkah").innerHTML = [["ibubapa","Jadi ibu bapa","Maklum anak tidak hadir dalam beberapa tekan"],["pagar","Jadi guru pagar","Rekod murid lewat dengan satu tekan alasan"],["kelas","Jadi guru kelas","Lihat senarai dan cuba isi iDME automatik"],["rumusan","Lihat rumusan","Siapa kerap tidak hadir dan contoh surat amaran"]].map(x => '<button data-t="' + x[0] + '"><i>' + sv(x[0]) + "</i><span><b>" + x[1] + '</b><span class="kecil">' + x[2] + '</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>').join("");
+$("penuh").innerHTML = [["Data murid sekolah sendiri","Muat naik senarai murid dengan fail CSV"],["Log masuk guru dengan ID DELIMa","Guru kelas nampak kelas sendiri"],["Isi iDME sebenar","Extension untuk laptop, bookmark untuk telefon"],["Surat amaran PDF","Tidak hadir dan lewat, tiga peringkat"],["Excel, PDF, WhatsApp dan Telegram","Kongsi laporan ikut kelas dan tarikh"],["Page admin","Had lewat, senarai guru dan log penggunaan"]].map(x => "<li><b>" + x[0] + '</b><span class="kecil">' + x[1] + "</span></li>").join("");
+if (WHATSAPP) { $("hub1").hidden = false; $("hub1").href = hub("Salam, saya dah cuba demo eHadir dan berminat."); }
+let KINIPG = "mula";
+function buka(k, tolak) { if (!TAB[k]) k = "mula"; KINIPG = k; $("roti").hidden = true; qa("[data-p]").forEach(e => e.hidden = e.dataset.p !== k); qa("#nav button").forEach(b => b.dataset.t === k ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); if (tolak && location.hash !== "#" + k) location.hash = k; scrollTo(0, 0); lukis(); }
+qa("[data-t]").forEach(b => b.onclick = () => buka(b.dataset.t, true));
+addEventListener("hashchange", () => { const k = location.hash.slice(1) || "mula"; if (k !== KINIPG) buka(k); });
+$("tkh").textContent = hari(KINI) + ", " + fmt(KINI);
+
+/* ---------- 1. ibu bapa ---------- */
+const isiN = (k, n) => { $(n).innerHTML = $(k).value ? opsi(KELAS[$(k).value], "Pilih nama") : opsi([], "Pilih kelas dahulu"); $(n).disabled = !$(k).value; };
+const isi2 = () => { const a = SEBAB[$("i1").value]; $("i2").innerHTML = opsi(a || [], a ? "Pilih keterangan" : "Pilih alasan utama dahulu"); $("i2").disabled = !a; };
+function kosongIbu() { $("ik").innerHTML = opsi(KS, "Pilih"); isiN("ik", "in"); $("i1").innerHTML = opsi(Object.keys(SEBAB), "Pilih alasan"); isi2(); $("iq").value = ""; $("isg").hidden = true; }
+kosongIbu(); $("ik").onchange = () => isiN("ik", "in"); $("i1").onchange = isi2;
+cari("iq", "isg", x => { $("ik").value = x.k; isiN("ik", "in"); $("in").value = x.n; qa("#fIbu .salah").forEach(e => e.classList.remove("salah")); });
+$("fIbu").addEventListener("change", e => e.target.value && e.target.classList.remove("salah"));
+$("fIbu").onsubmit = e => {
+  e.preventDefault(); const m = ["ik","in","i1","i2"].filter(i => { $(i).classList.toggle("salah", !$(i).value); return !$(i).value; });
+  if (m.length) { $(m[0]).focus(); return roti("Lengkapkan ruangan bertanda merah."); }
+  const r = { d: KINI, n: $("in").value, k: $("ik").value, a1: $("i1").value, a2: $("i2").value };
+  if (semH().some(x => id(x) === id(r))) return roti(r.n + " sudah dimaklumkan hari ini.");
+  if (S.H.length >= HAD) return kunci("had");
+  S.buang = S.buang.filter(x => x !== id(r)); S.H.push(r); simpan(); kosongIbu(); lukis(); $("kk").value = r.k; $("kh").value = KINI;
+  roti("Makluman dihantar kepada guru.", "Lihat senarai guru", () => buka("kelas", true));
+};
+
+/* ---------- 2. pagar ---------- */
+let P = null; $("pk").innerHTML = opsi(KS, "Pilih"); isiN("pk", "pn"); $("pk").onchange = () => isiN("pk", "pn"); $("pn").onchange = () => $("pn").value && pilih({ n: $("pn").value, k: $("pk").value });
+const btn = (a, mn) => a.map(x => '<button class="b" style="' + (mn ? "border-color:var(--hijau);color:var(--hijau)" : "") + '" data-al="' + esc(x) + '" data-mn="' + (mn ? 1 : "") + '">' + esc(x) + "</button>").join("");
+$("pTidak").innerHTML = btn(L_TIDAK); $("pMn").innerHTML = btn(L_MN, 1);
+function batal() { P = null; $("pPilih").hidden = true; $("pCari").hidden = false; $("pk").value = ""; isiN("pk", "pn"); $("pq").value = ""; }
+$("pBatal").onclick = batal; cari("pq", "psg", pilih);
+function pilih(m) {
+  P = m; $("pNama").textContent = m.n; $("pKelas").textContent = "Tahun " + m.k; $("pj").value = "07:42"; $("pCari").hidden = true; $("pPilih").hidden = false; $("pBorang").hidden = false; $("pAda").innerHTML = "";
+  if (semL().some(r => r.d === KINI && r.n === m.n)) { $("pBorang").hidden = true; $("pAda").innerHTML = "<p>Murid ini sudah direkod lewat hari ini.</p>"; return; }
+  const h = semH().find(r => r.d === KINI && r.n === m.n);
+  if (h) { $("pBorang").hidden = true; $("pAda").innerHTML = '<p><b>Ibu bapa sudah maklum murid ini tidak hadir.</b> Jika murid sudah sampai, padam makluman itu dahulu.</p><button class="b l" style="margin-top:12px">Murid sudah sampai, padam makluman</button>'; $("pAda").querySelector("button").onclick = () => { S.H = S.H.filter(r => id(r) !== id(h)); if (B.H.some(r => id(r) === id(h))) S.buang.push(id(h)); simpan(); lukis(); pilih(m); roti("Makluman tidak hadir dipadam. Sekarang tekan alasan lewat."); }; }
+}
+qa("[data-al]").forEach(b => b.onclick = () => {
+  const j = $("pj").value; if (!j) return roti("Isi masa tiba."); if (j <= "07:30") return roti("Masa ini belum melepasi 7:30 pagi.");
+  if (S.L.length >= HAD) return kunci("had"); const m = P;
+  S.L.push({ d: KINI, n: m.n, k: m.k, j, al: b.dataset.al, mn: !!b.dataset.mn }); simpan(); batal(); $("kk").value = m.k; $("kh").value = KINI; lukis(); scrollTo(0, 0);
+  roti(m.n + " direkod lewat, " + jam12(j) + ".", "Lihat rumusan", () => { jenis("lewat"); buka("rumusan", true); });
+});
+function padamL(k) { if (S.L.some(r => id(r) === k)) S.L = S.L.filter(r => id(r) !== k); else S.buang.push(k); simpan(); lukis(); roti("Rekod lewat dipadam."); }
+
+/* ---------- 3. guru kelas ---------- */
+$("kk").innerHTML = opsi(KS, "Semua kelas"); $("kh").innerHTML = HS.slice(0, 5).map((d, i) => '<option value="' + d + '">' + (i ? hari(d) + ", " + D(d).getDate() + " " + BLN[D(d).getMonth()] : "Hari ini") + "</option>").join(""); $("kk").onchange = $("kh").onchange = () => lukis();
+const tapis = a => a.filter(r => r.d === $("kh").value && (!$("kk").value || r.k === $("kk").value)).sort((a, b) => a.k.localeCompare(b.k) || a.n.localeCompare(b.n));
+$("bWa").onclick = () => { const v = tapis(semH()), t = "*KETIDAKHADIRAN & SEBAB*\nSK CONTOH\n" + ($("kk").value ? "Tahun " + $("kk").value : "Semua kelas") + "\n" + hari($("kh").value) + ", " + fmt($("kh").value) + "\n\n" + (v.map((r, i) => i + 1 + ". " + r.n + " (" + r.k + ") - " + r.a1 + ": " + r.a2).join("\n") || "Tiada rekod."); dialog('<h2 id="dt">Mesej siap untuk WhatsApp</h2><div class="wasap">' + esc(t) + '</div><p class="kecil">Dalam versi penuh, satu tekan terus membuka WhatsApp dengan mesej ini.</p>'); };
+$("bIdme").onclick = () => {
+  const k = $("kk").value || (tapis(semH())[0] || {}).k || KS[1], d = $("kh").value, h = semH().filter(r => r.d === d && r.k === k);
+  dialog('<h2 id="dt">Isi iDME automatik</h2><p>Simulasi untuk Tahun ' + k + ". Dalam versi penuh, kerja ini dibuat pada jadual iDME sebenar, dan guru menyemak sebelum menyimpan.</p>" + '<table class="id"><thead><tr><th>Murid</th><th>Kehadiran</th></tr></thead><tbody>' + KELAS[k].map(n => '<tr><td>' + esc(n) + "</td><td>Hadir</td></tr>").join("") + '</tbody></table><button class="b p l" id="isi">Isi sekarang</button>');
+  $("isi").onclick = () => { $("isi").disabled = true; $("isi").textContent = "Mengisi..."; $("dlg").scrollTop = 0; let i = 0, c = 0; const tr = $("dk").querySelectorAll("tbody tr"); jamIdme = setInterval(() => { if (i >= tr.length) { clearInterval(jamIdme); $("isi").textContent = c ? "Siap, " + c + " murid ditanda tidak hadir" : "Siap, semua murid hadir"; $("isi").scrollIntoView({ block: "nearest" }); return; } const r = h.find(x => x.n === KELAS[k][i]); if (r) { c++; tr[i].className = "isi"; tr[i].cells[1].innerHTML = "Tidak hadir<br><span style='font-weight:400'>" + esc(r.a2) + "</span>"; } i++; }, 260); };
+};
+
+/* ---------- 4. rumusan ---------- */
+let J = "hadir", BK = ""; $("rk").innerHTML = opsi(KS, "Semua kelas"); $("rk").onchange = () => lukis();
+function jenis(j) { J = j; BK = ""; qa("[data-j]").forEach(b => b.setAttribute("aria-pressed", b.dataset.j === j)); }
+qa("[data-j]").forEach(b => b.onclick = () => { jenis(b.dataset.j); lukis(); });
+const AM = ["", "Amaran 1", "Amaran 2", "Amaran Terakhir"];
+function kira() {
+  const m = {}; (J === "hadir" ? semH() : semL()).forEach(r => { if ($("rk").value && r.k !== $("rk").value) return; (m[r.n] = m[r.n] || { n: r.n, k: r.k, r: [] }).r.push(r); });
+  return Object.values(m).map(o => {
+    o.r.sort((a, b) => b.d.localeCompare(a.d)); const x = o.r.map(r => HS.indexOf(r.d)); let run = 0, mk = 0; x.forEach((v, i) => { run = i && v === x[i - 1] + 1 ? run + 1 : 1; mk = Math.max(mk, run); });
+    o.jum = o.r.length; o.mk = mk; o.kena = o.r.filter(r => !r.mn).length;
+    o.th = J === "hadir" ? (mk >= 17 || o.jum >= 40 ? 3 : mk >= 10 || o.jum >= 20 ? 2 : mk >= 3 || o.jum >= 10 ? 1 : 0) : (o.kena >= 10 ? 3 : o.kena >= 6 ? 2 : o.kena >= 3 ? 1 : 0); return o;
+  }).sort((a, b) => b.th - a.th || b.jum - a.jum || a.n.localeCompare(b.n));
+}
+function surat(o) {
+  const h = J === "hadir", r = o.r.filter(x => !x.mn).slice().reverse(), t = h ? "KETIDAKHADIRAN KE SEKOLAH" : "LEWAT HADIR KE SEKOLAH", nm = ["", "AMARAN PERTAMA", "AMARAN KEDUA", "AMARAN TERAKHIR"][o.th];
+  dialog('<h2 id="dt">Contoh surat amaran</h2><div class="surat"><div class="ks">SEKOLAH KEBANGSAAN CONTOH</div><div>Tarikh: ' + fmt(KINI) + "</div><div>Ibu Bapa / Penjaga kepada:<br><b>" + esc(o.n) + "</b><br>Tahun " + o.k + "</div><b>SURAT " + nm + ": " + t + "</b><div>Pihak sekolah ingin memaklumkan bahawa anak/jagaan tuan/puan telah " + (h ? "tidak hadir ke sekolah sebanyak " + o.jum + " hari" + (o.mk > 1 ? ", termasuk " + o.mk + " hari berturut-turut" : "") : "lewat hadir ke sekolah sebanyak " + o.kena + " kali") + ".</div><table><tr><th>Bil</th><th>Tarikh</th><th>" + (h ? "Alasan" : "Masa dan alasan") + "</th></tr>" + r.slice(0, 4).map((x, i) => "<tr><td>" + (i + 1) + "</td><td>" + x.d.split("-").reverse().join("/") + "</td><td>" + esc(h ? x.a2 : jam12(x.j) + ", " + x.al) + "</td></tr>").join("") + (r.length > 4 ? '<tr><td colspan="3">dan ' + (r.length - 4) + " lagi</td></tr>" : "") + '</table></div><button class="b k l" id="ms">Muat turun PDF</button>');
+  $("ms").onclick = () => kunci("surat");
+}
+function lukisR() {
+  const a = kira(), h = J === "hadir", n = (v, t, u) => '<div class="' + (u ? "u" : "") + '"><b>' + v + "</b>" + t + "</div>", hi = a.filter(o => o.r[0].d === KINI).length;
+  $("rnom").innerHTML = h ? n(hi, "Tidak hadir hari ini") + n(a.length, "Murid pernah tidak hadir") + n(a.filter(o => o.mk >= 3).length, "3 hari berturut-turut atau lebih") + n(a.filter(o => o.th).length, "Layak surat amaran", 1) : n(hi, "Lewat hari ini") + n(a.length, "Murid pernah lewat") + n(a.reduce((s, o) => s + o.jum, 0), "Jumlah kali lewat") + n(a.filter(o => o.th).length, "Layak surat amaran", 1);
+  $("rlist").innerHTML = a.map(o => '<div class="mr"><button data-n="' + esc(o.n) + '" aria-expanded="' + (BK === o.n) + '"><span><b>' + esc(o.n) + "</b><br><small>Tahun " + o.k + "</small><br>" + (h && o.mk >= 3 ? '<span class="tag m">' + o.mk + " hari berturut-turut</span>" : "") + (o.th ? '<span class="tag e">Layak ' + AM[o.th] + "</span>" : "") + '</span><span class="n"><b>' + o.jum + "</b>" + (h ? "hari" : "kali") + "</span></button>" + (BK === o.n ? '<div class="bt">' + o.r.map(r => "<div><b>" + hari(r.d).slice(0, 3) + ", " + fmt(r.d) + "</b><br>" + esc(h ? r.a1 + ": " + r.a2 : jam12(r.j) + ", " + r.al) + (r.mn ? ' <span class="tag g">munasabah</span>' : "") + "</div>").join("") + (o.th ? '<button class="b p" data-surat>Lihat surat ' + AM[o.th] + "</button>" : "") + "</div>" : "") + "</div>").join("") || kosongT("Tiada rekod untuk kelas ini.");
+  $("rlist").querySelectorAll("[data-n]").forEach(b => b.onclick = () => { BK = BK === b.dataset.n ? "" : b.dataset.n; lukisR(); });
+  const s = $("rlist").querySelector("[data-surat]"); if (s) s.onclick = () => surat(a.find(o => o.n === BK));
+  const c = {}; a.forEach(o => o.r.forEach(r => { const x = h ? r.a2 : r.al; c[x] = (c[x] || 0) + 1; })); const top = Object.entries(c).sort((x, y) => y[1] - x[1]).slice(0, 4);
+  $("rsebab").hidden = !top.length; $("rsebab").innerHTML = "<h3>Alasan paling kerap</h3>" + top.map(x => '<div class="bar"><span>' + esc(x[0]) + "</span><b>" + x[1] + '</b><i style="width:' + x[1] / top[0][1] * 100 + '%"></i></div>').join("");
+  $("rnota").textContent = h ? "Amaran 1 bermula pada 3 hari berturut-turut atau 10 hari. Tekan nama murid untuk lihat tarikh dan alasan." : "Contoh had sekolah: 3, 6 dan 10 kali lewat. Sebab munasabah tidak dikira. Tekan nama murid untuk lihat butiran.";
+}
+
+/* ---------- lukis semua ---------- */
+function lukis() {
+  const h = semH().filter(r => r.d === KINI), l = semL().filter(r => r.d === KINI).reverse();
+  $("ilist").innerHTML = h.slice().reverse().map(r => '<div class="brs"><div><b>' + esc(r.n) + "</b><small>Tahun " + r.k + "</small></div></div>").join("") || kosongT("Belum ada.");
+  $("ihad").textContent = "Demo: boleh hantar " + (HAD - S.H.length) + " makluman lagi.";
+  $("plist").innerHTML = l.map(r => '<div class="brs"><div><b>' + esc(r.n) + "</b><small>" + r.k + ", " + jam12(r.j) + ". " + esc(r.al) + "</small></div><button class=\"x\" data-pd=\"" + esc(id(r)) + '">Padam</button></div>').join("") || kosongT("Belum ada murid lewat."); qa("[data-pd]").forEach(b => b.onclick = () => padamL(b.dataset.pd));
+  $("phad").textContent = "Demo: boleh rekod " + (HAD - S.L.length) + " murid lagi.";
+  const v = tapis(semH()), w = tapis(semL()); $("kTajuk").textContent = v.length + " murid tidak hadir";
+  $("klist").innerHTML = v.map(r => '<div class="brs"><div><b>' + esc(r.n) + "</b><small>Tahun " + r.k + ". " + esc(r.a1 + ": " + r.a2) + "</small></div>" + (S.H.includes(r) ? '<span class="tag g">Baru</span>' : "") + "</div>").join("") || kosongT("Semua murid hadir.");
+  $("kLewatK").hidden = !w.length; $("klewat").innerHTML = w.map(r => '<div class="brs"><div><b>' + esc(r.n) + "</b><small>Tahun " + r.k + ", " + jam12(r.j) + ". " + esc(r.al) + "</small></div>" + (S.L.includes(r) ? '<span class="tag g">Baru</span>' : "") + "</div>").join("");
+  lukisR();
+}
+$("semula").onclick = () => { S = kosong(); simpan(); kosongIbu(); batal(); jenis("hadir"); $("kk").value = $("rk").value = ""; $("kh").value = KINI; buka("mula", true); roti("Demo dimulakan semula."); };
+buka(location.hash.slice(1) || "mula");
+}
+</script>
+</body>
+</html>
